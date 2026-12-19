@@ -86,6 +86,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
 
 /* Our love languages */
 .love-languages-section{padding:8px 0 58px}.love-languages-card{max-width:740px;margin:auto;padding:25px 20px;background:linear-gradient(145deg,#fffdfb,#fff0f5);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px #9c627012}.love-languages-intro{text-align:center;color:var(--muted);line-height:1.7;max-width:560px;margin:0 auto 20px}.love-language-person{text-align:center;font:600 1.2rem 'Playfair Display',serif;color:var(--deep);margin:15px 0 12px}.love-language-switch{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.love-language-switch button,.love-language-actions button{border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--deep);padding:10px 17px;font-weight:700;cursor:pointer}.love-language-switch button.active{background:var(--deep);color:#fff;border-color:var(--deep)}.love-language-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:17px}.love-language-choice{border:1px solid #efd8e1;border-radius:16px;background:#fffafd;color:var(--ink);padding:16px 12px;text-align:left;cursor:pointer;transition:.2s}.love-language-choice.selected{background:#ffeaf1;border-color:var(--rose);box-shadow:0 0 0 2px #d9829b18}.love-language-choice span{display:block;font-size:1.65rem;margin-bottom:8px}.love-language-choice strong{display:block;font:600 1rem 'Playfair Display',serif;color:var(--deep);margin-bottom:5px}.love-language-choice small{display:block;color:var(--muted);font-size:.76rem;line-height:1.5}.love-language-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:19px}.love-language-actions button.primary{background:var(--deep);color:white;border-color:var(--deep)}.love-language-summary{display:none;margin-top:20px;padding:19px;border:1px dashed #e7bdcb;border-radius:17px;background:#fff;text-align:center;color:var(--deep);line-height:1.7}.love-language-summary.show{display:block;animation:fade .25s}.love-language-summary h3{font:600 1.25rem 'Playfair Display',serif;margin:0 0 9px}.love-language-summary p{margin:7px 0;color:var(--muted);font-size:.86rem}.love-language-note{text-align:center;color:var(--muted);font-size:.74rem;line-height:1.6;margin:14px 0 0}@media(max-width:480px){.love-language-grid{grid-template-columns:1fr}}
+
+/* Our relationship bucket list */
+.couple-bucket-section{padding:8px 0 58px}.couple-bucket-card{max-width:740px;margin:auto;padding:25px 20px;background:linear-gradient(145deg,#fffdfb,#fff0f5);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px #9c627012}.couple-bucket-intro{text-align:center;color:var(--muted);line-height:1.7;max-width:560px;margin:0 auto 18px}.bucket-progress{height:9px;border-radius:99px;background:#f6e4ea;overflow:hidden;margin:10px 0 7px}.bucket-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9829b,#a95775);border-radius:99px;transition:width .25s}.bucket-progress-label{text-align:center;color:var(--muted);font-size:.76rem;margin:0 0 17px}.bucket-list{display:grid;gap:10px}.bucket-item{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid #efd8e1;border-radius:15px;background:#fffafd}.bucket-item input{accent-color:#a95775;width:19px;height:19px;flex:none;margin:2px 0 0}.bucket-item label{color:var(--ink);font-size:.86rem;line-height:1.55;cursor:pointer;flex:1}.bucket-item.done{background:#fff4f7}.bucket-item.done label{text-decoration:line-through;color:#9b7d87}.bucket-add{display:flex;gap:9px;margin-top:17px}.bucket-add input{min-width:0;flex:1;border:1px solid #e9cbd5;border-radius:99px;padding:12px 15px;background:#fffafd;color:var(--ink);font:500 .86rem 'DM Sans',sans-serif}.bucket-add button,.bucket-reset{border:0;border-radius:99px;background:var(--deep);color:white;padding:11px 17px;font-weight:700;cursor:pointer}.bucket-actions{display:flex;justify-content:center;margin-top:13px}.bucket-reset{background:#fff0f4;color:var(--deep);border:1px solid var(--line)}.bucket-note{text-align:center;color:var(--muted);font-size:.74rem;line-height:1.6;margin:15px 0 0}
 </style>
 </head>
 <body>
@@ -202,6 +205,30 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
   <div class="love-language-actions"><button type="button" class="primary" id="showLoveLanguageSummary">See our choices 💗</button><button type="button" id="resetLoveLanguages">Start again ↻</button></div>
   <div class="love-language-summary" id="loveLanguageSummary"><h3>A little guide to loving each other 🤍</h3><div id="loveLanguageSummaryText"></div></div>
   <p class="love-language-note">Your selections are saved in this browser on this device only. This is a fun conversation starter, not a fixed label or a test.</p>
+ </div>
+</section>
+
+
+<section class="couple-bucket-section" id="ourRelationshipBucketList">
+ <div class="section-head"><h2>Our Relationship Bucket List 🌍</h2><p>Little adventures and big dreams we can experience together.</p></div>
+ <div class="couple-bucket-card">
+  <p class="couple-bucket-intro">Some plans may be tiny, some may take time — but every one could become a lovely memory. Tick the dreams you complete, and add your own too. 💗</p>
+  <div class="bucket-progress"><span id="bucketProgressFill"></span></div><p class="bucket-progress-label" id="bucketProgressLabel">0 of 10 dreams completed ✨</p>
+  <div class="bucket-list" id="coupleBucketList">
+   <div class="bucket-item"><input type="checkbox" id="bucket1"><label for="bucket1">Watch a beautiful sunset together, with our favourite snacks. 🌅</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket2"><label for="bucket2">Go on a spontaneous little day trip. 🚗</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket3"><label for="bucket3">Take silly photos and make a mini scrapbook. 📸</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket4"><label for="bucket4">Have a cosy movie night with lots of snacks. 🍿</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket5"><label for="bucket5">Cook or make something together, even if it gets messy. 🍰</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket6"><label for="bucket6">Listen to our favourite songs and make a shared playlist. 🎶</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket7"><label for="bucket7">Write letters to our future selves and open them one day. 💌</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket8"><label for="bucket8">Celebrate a small achievement of each other properly. 🥳</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket9"><label for="bucket9">Visit a new place neither of us has explored. 🗺️</label></div>
+   <div class="bucket-item"><input type="checkbox" id="bucket10"><label for="bucket10">Make one ordinary day feel special just because we're together. 🤍</label></div>
+  </div>
+  <form class="bucket-add" id="bucketAddForm"><input id="bucketCustomInput" maxlength="140" placeholder="Add another little dream…" required><button type="submit">Add +</button></form>
+  <div class="bucket-actions"><button type="button" class="bucket-reset" id="bucketReset">Reset completed ticks ↻</button></div>
+  <p class="bucket-note">Your checklist is saved only in this browser on this device. Add dreams that feel right for both of you — no rush to complete them. 🌷</p>
  </div>
 </section>
 
@@ -742,6 +769,21 @@ document.getElementById('blowBirthdayCandles').addEventListener('click',()=>{doc
  buttons.forEach(b=>b.addEventListener('click',()=>{const values=selections[person],id=b.dataset.language;selections[person]=values.includes(id)?values.filter(x=>x!==id):[...values,id];save();summary.classList.remove('show');render();}));
  document.getElementById('showLoveLanguageSummary').addEventListener('click',()=>{const describe=(who)=>{const chosen=selections[who].map(x=>labels[x]);return chosen.length?chosen.join(', '):'Still discovering — and that is perfectly okay.';};const wrap=document.getElementById('loveLanguageSummaryText');wrap.replaceChildren();[['Me',describe('me')],['You',describe('you')]].forEach(([name,value])=>{const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=name+': ';p.append(strong,document.createTextNode(value));wrap.appendChild(p);});const closing=document.createElement('p');closing.textContent='The sweetest part is learning each other’s little ways of feeling cared for — and showing up with patience, kindness and love. 💗';wrap.appendChild(closing);summary.classList.add('show');summary.scrollIntoView({behavior:'smooth',block:'nearest'});});
  document.getElementById('resetLoveLanguages').addEventListener('click',()=>{selections={me:[],you:[]};save();summary.classList.remove('show');render();});render();
+})();
+</script>
+
+
+<script>
+(function(){
+ const key='betuBubuCoupleBucketV1',list=document.getElementById('coupleBucketList'),fill=document.getElementById('bucketProgressFill'),label=document.getElementById('bucketProgressLabel');let saved={checks:{},custom:[]};
+ try{const parsed=JSON.parse(localStorage.getItem(key)||'null');if(parsed&&typeof parsed==='object')saved={checks:parsed.checks||{},custom:Array.isArray(parsed.custom)?parsed.custom:[]};}catch(e){}
+ function persist(){try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}}
+ function update(){const items=Array.from(list.querySelectorAll('.bucket-item'));let done=0;items.forEach((item,index)=>{const input=item.querySelector('input');const id=input.dataset.bucketId||input.id;const checked=!!saved.checks[id];input.checked=checked;item.classList.toggle('done',checked);if(checked)done++;});fill.style.width=(items.length?done/items.length*100:0)+'%';label.textContent=done+' of '+items.length+' dreams completed '+(done===items.length?'🥹💗':'✨');}
+ function addCustom(text,index){const id='custom-'+index,div=document.createElement('div');div.className='bucket-item';const input=document.createElement('input');input.type='checkbox';input.id='bucketCustom'+index;input.dataset.bucketId=id;const itemLabel=document.createElement('label');itemLabel.htmlFor=input.id;itemLabel.textContent=text;div.append(input,itemLabel);list.appendChild(div);}
+ saved.custom.forEach((value,index)=>addCustom(value,index));
+ list.addEventListener('change',event=>{if(event.target.matches('input[type=checkbox]')){const id=event.target.dataset.bucketId||event.target.id;saved.checks[id]=event.target.checked;persist();update();}});
+ document.getElementById('bucketAddForm').addEventListener('submit',event=>{event.preventDefault();const input=document.getElementById('bucketCustomInput'),value=input.value.trim();if(!value)return;saved.custom.push(value);persist();addCustom(value,saved.custom.length-1);input.value='';update();});
+ document.getElementById('bucketReset').addEventListener('click',()=>{saved.checks={};persist();update();});update();
 })();
 </script>
 
