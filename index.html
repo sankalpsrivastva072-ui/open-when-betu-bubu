@@ -83,6 +83,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
 
 /* Our inside-joke memory book */
 .inside-jokes-section{padding:8px 0 58px}.inside-jokes-card{max-width:720px;margin:auto;padding:25px 20px;background:linear-gradient(145deg,#fffdfb,#fff0f5);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px #9c627012}.inside-jokes-intro{text-align:center;color:var(--muted);line-height:1.7;max-width:550px;margin:0 auto 20px}.inside-jokes-form{display:grid;gap:11px}.inside-jokes-form input,.inside-jokes-form textarea{width:100%;border:1px solid #e9cbd5;border-radius:13px;padding:13px 14px;background:#fffafd;color:var(--ink);font:500 .9rem 'DM Sans',sans-serif;outline:none}.inside-jokes-form textarea{min-height:90px;resize:vertical}.inside-jokes-form input:focus,.inside-jokes-form textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #d9829b20}.inside-jokes-form button{justify-self:center;border:0;border-radius:99px;background:var(--deep);color:#fff;padding:12px 22px;font-weight:700;cursor:pointer}.inside-jokes-hint{text-align:center;color:var(--muted);font-size:.75rem;line-height:1.6;margin:12px 0 0}.inside-jokes-list{display:grid;gap:11px;margin-top:20px}.inside-joke-entry{padding:16px;border:1px solid #efd8e1;border-radius:16px;background:#fffafd}.inside-joke-entry h3{font:600 1.05rem 'Playfair Display',serif;color:var(--deep);margin:0 0 7px}.inside-joke-entry p{color:var(--muted);font-size:.84rem;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.inside-joke-entry button{margin-top:10px;border:1px solid var(--line);border-radius:99px;background:#fff0f4;color:var(--deep);padding:7px 12px;font-size:.75rem;cursor:pointer}.inside-jokes-empty{text-align:center;padding:18px;color:var(--muted);font:500 1.05rem 'Caveat',cursive}.inside-jokes-count{text-align:center;color:var(--deep);font-size:.78rem;margin:15px 0 0}
+
+/* Our love languages */
+.love-languages-section{padding:8px 0 58px}.love-languages-card{max-width:740px;margin:auto;padding:25px 20px;background:linear-gradient(145deg,#fffdfb,#fff0f5);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px #9c627012}.love-languages-intro{text-align:center;color:var(--muted);line-height:1.7;max-width:560px;margin:0 auto 20px}.love-language-person{text-align:center;font:600 1.2rem 'Playfair Display',serif;color:var(--deep);margin:15px 0 12px}.love-language-switch{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.love-language-switch button,.love-language-actions button{border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--deep);padding:10px 17px;font-weight:700;cursor:pointer}.love-language-switch button.active{background:var(--deep);color:#fff;border-color:var(--deep)}.love-language-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:17px}.love-language-choice{border:1px solid #efd8e1;border-radius:16px;background:#fffafd;color:var(--ink);padding:16px 12px;text-align:left;cursor:pointer;transition:.2s}.love-language-choice.selected{background:#ffeaf1;border-color:var(--rose);box-shadow:0 0 0 2px #d9829b18}.love-language-choice span{display:block;font-size:1.65rem;margin-bottom:8px}.love-language-choice strong{display:block;font:600 1rem 'Playfair Display',serif;color:var(--deep);margin-bottom:5px}.love-language-choice small{display:block;color:var(--muted);font-size:.76rem;line-height:1.5}.love-language-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:19px}.love-language-actions button.primary{background:var(--deep);color:white;border-color:var(--deep)}.love-language-summary{display:none;margin-top:20px;padding:19px;border:1px dashed #e7bdcb;border-radius:17px;background:#fff;text-align:center;color:var(--deep);line-height:1.7}.love-language-summary.show{display:block;animation:fade .25s}.love-language-summary h3{font:600 1.25rem 'Playfair Display',serif;margin:0 0 9px}.love-language-summary p{margin:7px 0;color:var(--muted);font-size:.86rem}.love-language-note{text-align:center;color:var(--muted);font-size:.74rem;line-height:1.6;margin:14px 0 0}@media(max-width:480px){.love-language-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -179,6 +182,26 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
   <p class="inside-jokes-hint">Your entries are saved only in this browser on this device. They are not sent to each other or synced automatically.</p>
   <div class="inside-jokes-count" id="insideJokesCount">0 little memories saved</div>
   <div class="inside-jokes-list" id="insideJokesList"><div class="inside-jokes-empty">Our first inside joke is waiting to be written… 🤭</div></div>
+ </div>
+</section>
+
+
+<section class="love-languages-section" id="ourLoveLanguages">
+ <div class="section-head"><h2>Our Love Languages 💌</h2><p>A little way to learn how we each feel loved.</p></div>
+ <div class="love-languages-card">
+  <p class="love-languages-intro">Love can sound different for everyone. Choose the things that make each of you feel cared for. You can select more than one — there are no right or wrong answers. 🤍</p>
+  <div class="love-language-switch" role="group" aria-label="Choose whose preferences to record"><button type="button" class="active" data-person="me">My choices</button><button type="button" data-person="you">Your choices</button></div>
+  <div class="love-language-person" id="loveLanguagePerson">What makes me feel loved?</div>
+  <div class="love-language-grid" id="loveLanguageGrid">
+   <button type="button" class="love-language-choice" data-language="words"><span>💬</span><strong>Words of affirmation</strong><small>Kind words, compliments, reassurance and heartfelt messages.</small></button>
+   <button type="button" class="love-language-choice" data-language="time"><span>⏳</span><strong>Quality time</strong><small>Undistracted conversations, shared moments and being present.</small></button>
+   <button type="button" class="love-language-choice" data-language="gifts"><span>🎁</span><strong>Thoughtful gifts</strong><small>Little surprises that show someone remembered you.</small></button>
+   <button type="button" class="love-language-choice" data-language="help"><span>🤝</span><strong>Acts of service</strong><small>Helpful gestures that make a difficult day a little easier.</small></button>
+   <button type="button" class="love-language-choice" data-language="touch"><span>🫂</span><strong>Physical affection</strong><small>Hugs, holding hands and comfortable closeness.</small></button>
+  </div>
+  <div class="love-language-actions"><button type="button" class="primary" id="showLoveLanguageSummary">See our choices 💗</button><button type="button" id="resetLoveLanguages">Start again ↻</button></div>
+  <div class="love-language-summary" id="loveLanguageSummary"><h3>A little guide to loving each other 🤍</h3><div id="loveLanguageSummaryText"></div></div>
+  <p class="love-language-note">Your selections are saved in this browser on this device only. This is a fun conversation starter, not a fixed label or a test.</p>
  </div>
 </section>
 
@@ -701,6 +724,24 @@ document.getElementById('blowBirthdayCandles').addEventListener('click',()=>{doc
   entries.forEach((entry,index)=>{const card=document.createElement('article');card.className='inside-joke-entry';const heading=document.createElement('h3');heading.textContent='🤭 '+entry.title;const paragraph=document.createElement('p');paragraph.textContent=entry.story;const remove=document.createElement('button');remove.type='button';remove.textContent='Remove this note';remove.addEventListener('click',()=>{entries.splice(index,1);save();render();});card.append(heading,paragraph,remove);list.appendChild(card);});
  }
  form.addEventListener('submit',event=>{event.preventDefault();const t=title.value.trim(),s=story.value.trim();if(!t||!s)return;entries.unshift({title:t,story:s});save();render();form.reset();title.focus();});render();
+})();
+</script>
+
+
+<script>
+(function(){
+ const key='betuBubuLoveLanguagesV1',labels={words:'Words of affirmation',time:'Quality time',gifts:'Thoughtful gifts',help:'Acts of service',touch:'Physical affection'};
+ let selections={me:[],you:[]},person='me';
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Array.isArray(saved.me)&&Array.isArray(saved.you))selections=saved;}catch(e){}
+ const buttons=Array.from(document.querySelectorAll('#loveLanguageGrid .love-language-choice'));
+ const tabs=Array.from(document.querySelectorAll('.love-language-switch button'));
+ const summary=document.getElementById('loveLanguageSummary');
+ function save(){try{localStorage.setItem(key,JSON.stringify(selections));}catch(e){}}
+ function render(){tabs.forEach(t=>t.classList.toggle('active',t.dataset.person===person));document.getElementById('loveLanguagePerson').textContent=person==='me'?'What makes me feel loved?':'What makes you feel loved?';buttons.forEach(b=>b.classList.toggle('selected',selections[person].includes(b.dataset.language)));}
+ tabs.forEach(t=>t.addEventListener('click',()=>{person=t.dataset.person;summary.classList.remove('show');render();}));
+ buttons.forEach(b=>b.addEventListener('click',()=>{const values=selections[person],id=b.dataset.language;selections[person]=values.includes(id)?values.filter(x=>x!==id):[...values,id];save();summary.classList.remove('show');render();}));
+ document.getElementById('showLoveLanguageSummary').addEventListener('click',()=>{const describe=(who)=>{const chosen=selections[who].map(x=>labels[x]);return chosen.length?chosen.join(', '):'Still discovering — and that is perfectly okay.';};const wrap=document.getElementById('loveLanguageSummaryText');wrap.replaceChildren();[['Me',describe('me')],['You',describe('you')]].forEach(([name,value])=>{const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=name+': ';p.append(strong,document.createTextNode(value));wrap.appendChild(p);});const closing=document.createElement('p');closing.textContent='The sweetest part is learning each other’s little ways of feeling cared for — and showing up with patience, kindness and love. 💗';wrap.appendChild(closing);summary.classList.add('show');summary.scrollIntoView({behavior:'smooth',block:'nearest'});});
+ document.getElementById('resetLoveLanguages').addEventListener('click',()=>{selections={me:[],you:[]};save();summary.classList.remove('show');render();});render();
 })();
 </script>
 
